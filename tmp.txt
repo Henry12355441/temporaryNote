@@ -1,112 +1,112 @@
-# 賭場帳房（Cage）：Front Money 和 Safekeeping 的分別
+*Thinking...*
 
-兩者都是客人把錢存放在帳房，最大的分別在於**用途**：
+> I've confirmed NTO stands for Non-negotiable Turnover, so now I'm working out a fuller explanation in Traditional Chinese, the Hong Kong style the user used with 泥碼. I'm defining it as the rolling turnover of NN chips, meaning the total chips wagered and lost at the tables, and I'm laying out the formula next.
+> 
+> I'm now spelling out the payout logic: NN chips only leave the player when they're lost, since winnings come back in cash chips. So the rolling turnover is the cumulative amount of NN chips lost at the tables, and I'm working through a multi-roll example to show how that can far exceed the original buy-in.
+> 
+> I'm now weighing a few practical uses for NTO: junket commission (historically capped around 1.25% in Macau), the win rate as win divided by NTO, and the cage records that track NN chip issuance, returns, and cash exchanges. I'm also considering which situations reduce NTO, like returning NN chips to the cage at the end of a visit.
+> 
+> Next I'm making sure the controls and attribution points come through, then checking the multi-roll example math, starting with the 1M buy-in and the 800k cash winnings in round one.
+> 
+> I'm checking the multi-roll numbers now: 1M + 0.8M + 0.6M issued, minus 100k returned, gives 2.3M NTO against a net loss of 600k. Then I'm weighing whether to cite a specific Macau commission cap, and I'm leaning toward a general note that rates vary by contract instead.
+> 
 
-- **Front Money（預存賭本 / 前置存款）**：存進去的錢是**用來賭的**。
-- **Safekeeping（代客保管）**：存進去的錢**只是寄存**，帳房代為保管，不能直接拿來賭。
+
+# NTO（Non-negotiable Turnover，泥碼轉碼數）
+
+## 一、定義
+
+**NTO 是客人在賭桌上實際輸掉、被收走的泥碼總額**，業界叫「轉碼數」或「碼量」，英文也叫 **Rolling Chip Turnover**。
+
+帳房一般這樣計算：
+
+> **NTO ＝ 帳房發出的泥碼 － 客人退回帳房的泥碼**
+
+「Non-negotiable」是「不可兌現」的意思。泥碼不能直接換現金，只能用來下注。
 
 ---
 
-## 一、對照表
+## 二、為什麼只有「輸掉的泥碼」才計入 NTO？
 
-| 項目 | Front Money | Safekeeping |
+泥碼在賭桌上是這樣運作的：
+
+| 結果 | 泥碼怎樣處理 | 是否計入 NTO |
 |---|---|---|
-| 目的 | 作為賭本，在賭桌或機台上使用 | 單純寄存現金、籌碼或貴重物品 |
-| 能否在賭桌提取 | **可以**。在賭桌簽單（類似 marker）取籌碼，從存款扣除 | **不可以**。要先到帳房取回，再自行兌換籌碼 |
-| 跟信貸的關係 | 像「用自己的錢做擔保的信貸」，不用審批信用額度 | 跟信貸和賭博無關 |
-| 計入玩家評級（Rating）和優惠（Comps） | 通常會，因為通常會配合玩家評級追蹤投注 | 通常不會 |
-| 保管方式 | 記入客人帳戶，以餘額形式管理 | 部分賭場會原封保管（例如密封信封），取回時原物歸還 |
-| 取款 | 到帳房提取餘額，或在賭桌使用 | 到帳房憑身份證明和簽名取回 |
-| 反洗錢（AML）關注度 | **較高**。要留意存了錢但很少下注就提走的情況 | 也要監察，但風險模式不同 |
+| **輸** | 荷官收走泥碼 | ✅ 計入 |
+| **贏** | 客人取回原本的泥碼，荷官用**現金碼**派彩 | ❌ 不計入，泥碼仍在客人手上 |
+| **和局** | 泥碼退回客人 | ❌ 不計入 |
+
+所以泥碼只有在**輸掉時**才會離開客人手上。客人贏到的是現金碼。如果他想繼續用泥碼玩，就要拿現金碼回帳房再買泥碼，這就是**「轉碼」（Rolling）**。
 
 ---
 
-## 二、運作流程
+## 三、完整例子：NTO 可以遠高於本金
 
-### Front Money
-1. 客人在帳房存入現金、支票或電匯，帳房開存款單（deposit slip），客人簽名並核對證件。
-2. 客人到賭桌，要求從 front money 帳戶提取籌碼。
-3. 賭桌開提款單，主管確認後，客人簽名，帳房從帳戶扣除相應金額。
-4. 離開時，客人可以把剩下的餘額和贏的錢存回帳戶，或者在帳房提取。
+| 回合 | 帳房操作 | 賭桌結果 | 累計 NTO |
+|---|---|---|---|
+| 1 | 客人用現金買入 **100 萬**泥碼 | 100 萬泥碼全部輸掉，期間贏了 80 萬現金碼 | 100 萬 |
+| 2 | 拿 80 萬現金碼回帳房，買 **80 萬**泥碼 | 80 萬泥碼全部輸掉，贏了 60 萬現金碼 | 180 萬 |
+| 3 | 拿 60 萬現金碼回帳房，買 **60 萬**泥碼 | 輸掉 50 萬泥碼，剩 10 萬泥碼，贏了 30 萬現金碼 | 230 萬 |
+| 離場 | 退回 **10 萬**泥碼到帳房 | — | **240 萬 － 10 萬 ＝ 230 萬** |
 
-### Safekeeping
-1. 客人在帳房存入現金或物品，帳房開收據，記錄金額或物品內容，客人簽名。
-2. 帳房保管，期間不能用來投注。
-3. 客人憑收據、身份證明和簽名，在帳房取回。
+**結果：**
+- 本金：100 萬
+- 客人最後拿走：30 萬現金碼 ＋ 退回 10 萬泥碼換回的 10 萬 ＝ 40 萬
+- 實際淨輸：**60 萬**
+- NTO：**230 萬**
 
----
-
-## 三、會計和合規要點
-
-1. **兩者都是賭場對客人的負債**（customer deposit liability），要計入帳房的帳目核對（cage accountability），每更交接都要對數。
-2. **身份核實和簽名**：存入和取出都要核對證件和簽名樣本，防止別人冒領。
-3. **大額現金申報**：只要現金交易達到申報門檻，**不論是 front money 還是 safekeeping 都要申報**，例如美國的 CTR（1 萬美元以上）。不能因為「只是寄存」就不申報。
-4. **洗錢紅旗**：
-   - 存入大額 front money，只下很少的注，或完全不下注，就要求提走，特別是要求開支票或電匯到其他帳戶
-   - 用 safekeeping 長期存放大額現金，次數頻繁，或者多人代存代取
-   - 將資金拆成多筆存入，金額剛好低於申報門檻（structuring）
-5. **退款方式**：很多賭場規定按原來的方式退還，例如現金存入就以現金退還，電匯存入就退回原帳戶，避免賭場被用來轉移資金。
+這個例子說明 NTO 衡量的是**客人的投注活躍程度**，不是輸贏。所以同一筆本金可以「轉」出好幾倍的碼量。
 
 ---
 
-## 四、一句話記住
+## 四、什麼情況會令 NTO 減少？
 
-> **Front money 是「準備賭的錢」，safekeeping 是「暫時放在這裡的錢」。**
+這就是你最初問的情況：**客人把手上的泥碼退回帳房**，NTO 就會扣減，常見有：
 
----
+1. **離場時退回剩餘泥碼**，換回現金或現金碼
+2. **把泥碼存回 Front Money 帳戶**
+3. **用泥碼還 Marker（信貸）**，視乎賭場的做法
 
-⚠️ **提醒：** 以上是業界的一般做法。各地監管規定（例如澳門博彩監察協調局、美國 Nevada MICS）和各賭場的內部 SOP 都有差異，例如：
-- safekeeping 能不能轉成 front money
-- 保管期限
-- 表格名稱和審批層級
-
-實際操作請以你所在賭場的內部監控制度為準。
-
-如果你是準備在帳房工作，或者要考相關職位的面試，我可以幫你整理帳房常用英文詞彙，例如 marker、chip redemption、fill/credit、cage count 等，或者幫你模擬面試問答。
-
-
-
-
-
-
-# 你的理解大致正確，有兩點要補充
-
-## ✅ 正確的部分
-
-- **Front Money 是專門用來賭的錢**，可以直接在賭桌上用。
-- **Safekeeping 是單純寄存**，帳房只負責保管。客人取回後拿去做什麼都可以，不一定是買籌碼。
+原因是這些泥碼**沒有在賭桌上輸掉**。如果不扣減，客人只要「買泥碼再退回」，就可以刷出虛假的碼量。
 
 ---
 
-## ⚠️ 補充一：Front Money 不是「只能」買籌碼
+## 五、NTO 的用途
 
-Front Money 的錢**仍然屬於客人**。客人沒用完的餘額，可以隨時到帳房**提取現金**，不一定要全部換成籌碼。
+### 1. 計算佣金和回贈
+中介人（Junket）的洗碼佣金和客人的回贈，都按 NTO 的某個百分比計算。
 
-所以更準確的說法是：
+> 例如佣金率 1%，上面例子的 NTO 是 230 萬，佣金就是 **2.3 萬**。
 
-> Front Money 是**指定用作賭本**的存款，好處是可以**直接在賭桌上提取籌碼**，不用帶現金走來走去。
+實際比率要看合約和當地法規。澳門過去對洗碼佣金設有上限，一般說法是 1.25%。
 
-不過要注意，如果客人存了大額 front money，幾乎沒有下注就提走，正正就是上次提過的**洗錢紅旗**，帳房和合規部門要特別留意。
+### 2. 計算 VIP 贏率（Rolling Win Rate）
+> **贏率 ＝ 賭場贏額 ÷ NTO**
+
+澳門 VIP 百家樂的理論贏率一般約 **2.85%–3%**。中場（Mass）則用 Drop 計算贏率，跟 VIP 的計算基礎不同，兩者的數字不能直接比較。
+
+### 3. 玩家評級和優惠（Comps）
+房間、餐飲等優惠，通常按客人的 NTO 決定。
+
+### 4. 營運和財務報告
+上市博企的業績報告會公佈 VIP 轉碼數（Rolling Chip Volume），作為衡量 VIP 業務規模的指標。
 
 ---
 
-## ⚠️ 補充二：Safekeeping「類似」保險箱，但不完全等同
+## 六、帳房的監控重點
 
-很多賭場的帳房其實**另外提供**保險箱服務（Safety Deposit Box），兩者是不同的：
-
-| | Safekeeping | Safety Deposit Box（保險箱） |
-|---|---|---|
-| 帳房知不知道內容 | **知道**。現金要點算，金額記入帳目 | **通常不知道**。客人自己放、自己取 |
-| 是否計入帳房負債 | 是，要每更對數 | 通常不計，帳房只負責保管箱子和鑰匙 |
-| 交接時是否點算 | 要 | 不用點算箱內物品 |
-
-所以 Safekeeping 更像是**「帳房點算過、有記錄的寄存」**。
+| 重點 | 說明 |
+|---|---|
+| **泥碼庫存對數** | 每更交班時，發出、退回和庫存的泥碼數量要對得上 |
+| **退碼必須入帳** | 客人退回的泥碼一定要記錄，並從 NTO 扣減，否則碼量和佣金會虛高 |
+| **按客人或中介人歸屬** | NTO 要記到正確的客人或 Junket 帳戶，避免算錯佣金 |
+| **異常轉碼** | 碼量很大但淨輸贏極小，或者頻繁買入再退回泥碼，可能涉及刷碼或洗錢，要通報主管或合規部門 |
+| **泥碼轉手** | 客人之間私下轉讓泥碼，會令碼量的歸屬混亂，要按 SOP 處理 |
 
 ---
 
 ## 一句話總結
 
-> **Front Money**：準備賭的錢，可以在賭桌直接用，沒用完也可以提走。
-> **Safekeeping**：點算記錄後寄存在帳房的錢，不能直接在賭桌用，取回後用途不限。
+> **NTO ＝ 客人在賭桌上實際輸掉的泥碼總額 ＝ 發出的泥碼 － 退回的泥碼。** 它衡量的是投注量，不是輸贏，用來計算佣金、回贈、VIP 贏率和客人評級。
 
-不同賭場的細節可能不一樣，例如 safekeeping 能不能直接轉成 front money，實際操作請以你們賭場的 SOP 為準。
+各賭場的計法可能不同，例如用泥碼還 Marker 算不算扣減、報表怎樣分欄，實際請以你們的 SOP 為準。如果需要，我可以幫你整理這些流程的英文用語，例如 *chip purchase、chip return、rolling commission*。
