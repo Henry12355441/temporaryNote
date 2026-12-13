@@ -1,73 +1,72 @@
-*Thinking...*
+# NTO（Non-negotiable Turnover，泥碼轉碼數）：用計法一重寫
 
-> I've confirmed NTO stands for Non-negotiable Turnover, so now I'm working out a fuller explanation in Traditional Chinese, the Hong Kong style the user used with 泥碼. I'm defining it as the rolling turnover of NN chips, meaning the total chips wagered and lost at the tables, and I'm laying out the formula next.
-> 
-> I'm now spelling out the payout logic: NN chips only leave the player when they're lost, since winnings come back in cash chips. So the rolling turnover is the cumulative amount of NN chips lost at the tables, and I'm working through a multi-roll example to show how that can far exceed the original buy-in.
-> 
-> I'm now weighing a few practical uses for NTO: junket commission (historically capped around 1.25% in Macau), the win rate as win divided by NTO, and the cage records that track NN chip issuance, returns, and cash exchanges. I'm also considering which situations reduce NTO, like returning NN chips to the cage at the end of a visit.
-> 
-> Next I'm making sure the controls and attribution points come through, then checking the multi-roll example math, starting with the 1M buy-in and the 800k cash winnings in round one.
-> 
-> I'm checking the multi-roll numbers now: 1M + 0.8M + 0.6M issued, minus 100k returned, gives 2.3M NTO against a net loss of 600k. Then I'm weighing whether to cite a specific Macau commission cap, and I'm leaning toward a general note that rates vary by contract instead.
-> 
+抱歉，我上一次的回覆沒有真正修改，只是把舊內容重複了一次。以下全部改用**計法一（帳房角度：發出 － 退回）**。
 
-
-# NTO（Non-negotiable Turnover，泥碼轉碼數）
+---
 
 ## 一、定義
 
-**NTO 是客人在賭桌上實際輸掉、被收走的泥碼總額**，業界叫「轉碼數」或「碼量」，英文也叫 **Rolling Chip Turnover**。
+**NTO 是客人的泥碼轉碼數**，業界叫「轉碼數」或「碼量」，英文也叫 **Rolling Chip Turnover**。
 
-帳房一般這樣計算：
+帳房的計法是：
 
 > **NTO ＝ 帳房發出的泥碼 － 客人退回帳房的泥碼**
+
+- **發出泥碼時**：金額先計入 NTO
+- **收回泥碼時**：金額從 NTO 扣減
 
 「Non-negotiable」是「不可兌現」的意思。泥碼不能直接換現金，只能用來下注。
 
 ---
 
-## 二、為什麼只有「輸掉的泥碼」才計入 NTO？
+## 二、為什麼帳房可以用「發出 － 退回」計算？
 
-泥碼在賭桌上是這樣運作的：
+帳房看不到賭桌上每一手的輸贏，只知道**發出了多少泥碼、收回了多少泥碼**。這樣計算是可行的，因為泥碼在賭桌上是這樣運作的：
 
-| 結果 | 泥碼怎樣處理 | 是否計入 NTO |
-|---|---|---|
-| **輸** | 荷官收走泥碼 | ✅ 計入 |
-| **贏** | 客人取回原本的泥碼，荷官用**現金碼**派彩 | ❌ 不計入，泥碼仍在客人手上 |
-| **和局** | 泥碼退回客人 | ❌ 不計入 |
+| 賭桌結果 | 泥碼怎樣處理 |
+|---|---|
+| **輸** | 荷官收走泥碼 |
+| **贏** | 客人取回原本的泥碼，荷官用**現金碼**派彩 |
+| **和局** | 泥碼退回客人 |
 
-所以泥碼只有在**輸掉時**才會離開客人手上。客人贏到的是現金碼。如果他想繼續用泥碼玩，就要拿現金碼回帳房再買泥碼，這就是**「轉碼」（Rolling）**。
+所以泥碼只有兩個去向：
+1. **在賭桌上輸掉**
+2. **留在客人手上，最後退回帳房**
+
+因此 **「發出 － 退回」就等於「在賭桌上輸掉的泥碼」**。客人贏到的是現金碼。如果他想繼續用泥碼玩，就要拿現金碼回帳房再買泥碼，這就是**「轉碼」（Rolling）**。
 
 ---
 
-## 三、完整例子：NTO 可以遠高於本金
+## 三、完整例子（計法一）
 
-| 回合 | 帳房操作 | 賭桌結果 | 累計 NTO |
+| 步驟 | 帳房操作 | 賭桌情況 | 累計 NTO |
 |---|---|---|---|
-| 1 | 客人用現金買入 **100 萬**泥碼 | 100 萬泥碼全部輸掉，期間贏了 80 萬現金碼 | 100 萬 |
-| 2 | 拿 80 萬現金碼回帳房，買 **80 萬**泥碼 | 80 萬泥碼全部輸掉，贏了 60 萬現金碼 | 180 萬 |
-| 3 | 拿 60 萬現金碼回帳房，買 **60 萬**泥碼 | 輸掉 50 萬泥碼，剩 10 萬泥碼，贏了 30 萬現金碼 | 230 萬 |
-| 離場 | 退回 **10 萬**泥碼到帳房 | — | **240 萬 － 10 萬 ＝ 230 萬** |
+| 1 | **發出 100 萬**泥碼（客人用現金買入） | 100 萬泥碼全部輸掉，期間贏了 80 萬現金碼 | 0 ＋ 100 ＝ **100 萬** |
+| 2 | **發出 80 萬**泥碼（客人用 80 萬現金碼買入） | 80 萬泥碼全部輸掉，贏了 60 萬現金碼 | 100 ＋ 80 ＝ **180 萬** |
+| 3 | **發出 60 萬**泥碼（客人用 60 萬現金碼買入） | 輸掉 50 萬泥碼，剩 10 萬泥碼，贏了 30 萬現金碼 | 180 ＋ 60 ＝ **240 萬** |
+| 離場 | **收回 10 萬**泥碼 | — | 240 － 10 ＝ **230 萬** |
+
+**注意：** 步驟 3 之後的 240 萬只是**暫計數字**，因為當中包括客人手上還沒用的 10 萬泥碼。要等客人退回泥碼、帳房扣減之後，**230 萬才是最終的 NTO**。
 
 **結果：**
 - 本金：100 萬
 - 客人最後拿走：30 萬現金碼 ＋ 退回 10 萬泥碼換回的 10 萬 ＝ 40 萬
 - 實際淨輸：**60 萬**
-- NTO：**230 萬**
+- 最終 NTO：**230 萬**
 
-這個例子說明 NTO 衡量的是**客人的投注活躍程度**，不是輸贏。所以同一筆本金可以「轉」出好幾倍的碼量。
+NTO 衡量的是**投注量**，不是輸贏，所以同一筆本金可以「轉」出好幾倍的碼量。
 
 ---
 
 ## 四、什麼情況會令 NTO 減少？
 
-這就是你最初問的情況：**客人把手上的泥碼退回帳房**，NTO 就會扣減，常見有：
+只要**泥碼退回帳房**，NTO 就要扣減。常見情況有：
 
 1. **離場時退回剩餘泥碼**，換回現金或現金碼
 2. **把泥碼存回 Front Money 帳戶**
 3. **用泥碼還 Marker（信貸）**，視乎賭場的做法
 
-原因是這些泥碼**沒有在賭桌上輸掉**。如果不扣減，客人只要「買泥碼再退回」，就可以刷出虛假的碼量。
+原因是這些泥碼發出時已經計入 NTO，但**實際上沒有在賭桌上輸掉**。如果不扣減，客人只要「買泥碼再退回」，就可以刷出虛假的碼量。
 
 ---
 
@@ -76,14 +75,15 @@
 ### 1. 計算佣金和回贈
 中介人（Junket）的洗碼佣金和客人的回贈，都按 NTO 的某個百分比計算。
 
-> 例如佣金率 1%，上面例子的 NTO 是 230 萬，佣金就是 **2.3 萬**。
+> 例如佣金率 1%，要用**扣減退碼後的最終 NTO（230 萬）**計算，佣金是 **2.3 萬**。
+> 如果錯用暫計的 240 萬，佣金就會多付 1,000。
 
 實際比率要看合約和當地法規。澳門過去對洗碼佣金設有上限，一般說法是 1.25%。
 
 ### 2. 計算 VIP 贏率（Rolling Win Rate）
 > **贏率 ＝ 賭場贏額 ÷ NTO**
 
-澳門 VIP 百家樂的理論贏率一般約 **2.85%–3%**。中場（Mass）則用 Drop 計算贏率，跟 VIP 的計算基礎不同，兩者的數字不能直接比較。
+澳門 VIP 百家樂的理論贏率一般約 **2.85%–3%**。中場（Mass）則用 Drop 計算贏率，計算基礎不同，兩者的數字不能直接比較。
 
 ### 3. 玩家評級和優惠（Comps）
 房間、餐飲等優惠，通常按客人的 NTO 決定。
@@ -97,16 +97,17 @@
 
 | 重點 | 說明 |
 |---|---|
-| **泥碼庫存對數** | 每更交班時，發出、退回和庫存的泥碼數量要對得上 |
-| **退碼必須入帳** | 客人退回的泥碼一定要記錄，並從 NTO 扣減，否則碼量和佣金會虛高 |
-| **按客人或中介人歸屬** | NTO 要記到正確的客人或 Junket 帳戶，避免算錯佣金 |
-| **異常轉碼** | 碼量很大但淨輸贏極小，或者頻繁買入再退回泥碼，可能涉及刷碼或洗錢，要通報主管或合規部門 |
-| **泥碼轉手** | 客人之間私下轉讓泥碼，會令碼量的歸屬混亂，要按 SOP 處理 |
+| **發出要即時入帳** | 每次發出泥碼都要記錄並計入 NTO，並歸屬到正確的客人或 Junket 帳戶 |
+| **退碼必須扣減** | 收回的泥碼一定要記錄並從 NTO 扣減，否則碼量和佣金會虛高 |
+| **以最終 NTO 結算** | 佣金和回贈要等退碼扣減完成後，用最終 NTO 計算，不能用暫計數字 |
+| **泥碼庫存對數** | 每更交班時，「期初庫存 － 發出 ＋ 收回 ＝ 期末庫存」要對得上 |
+| **異常轉碼** | 頻繁買入再退回泥碼，或者碼量很大但淨輸贏極小，可能涉及刷碼或洗錢，要通報主管或合規部門 |
+| **泥碼轉手** | 客人之間私下轉讓泥碼，退碼時可能退到另一個帳戶，令 NTO 的歸屬出錯，要按 SOP 處理 |
 
 ---
 
 ## 一句話總結
 
-> **NTO ＝ 客人在賭桌上實際輸掉的泥碼總額 ＝ 發出的泥碼 － 退回的泥碼。** 它衡量的是投注量，不是輸贏，用來計算佣金、回贈、VIP 贏率和客人評級。
+> **NTO ＝ 帳房發出的泥碼 － 退回帳房的泥碼。** 發出時先計入，退回時扣減，最終結果等於客人在賭桌上實際輸掉的泥碼。NTO 用來計算佣金、回贈、VIP 贏率和客人評級。
 
-各賭場的計法可能不同，例如用泥碼還 Marker 算不算扣減、報表怎樣分欄，實際請以你們的 SOP 為準。如果需要，我可以幫你整理這些流程的英文用語，例如 *chip purchase、chip return、rolling commission*。
+各賭場的細節可能不同，例如用泥碼還 Marker 算不算扣減、報表怎樣分欄，實際請以你們的 SOP 為準。
